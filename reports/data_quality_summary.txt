@@ -7,31 +7,14 @@ NAV history shape: (46000, 3)
 AMFI codes in fund_master: 40
 AMFI codes in nav_history: 40
 Missing codes in nav_history: set()
+All 40 AMFI codes in fund_master are present in nav_history.
 
 Anomalies noted:
 1. Scheme names returned by mfapi.in for some given codes do not match the scheme names mentioned in the task.
-2. Missing values checked for all datasets using isnull().sum().
-
-Missing values in fund_master:
-amfi_code             0
-fund_house            0
-scheme_name           0
-category              0
-sub_category          0
-plan                  0
-launch_date           0
-benchmark             0
-expense_ratio_pct     0
-exit_load_pct         0
-min_sip_amount        0
-min_lumpsum_amount    0
-fund_manager          0
-risk_category         0
-sebi_category_code    0
-dtype: int64
-
-Missing values in nav_history:
-amfi_code    0
-date         0
-nav          0
-dtype: int64
+2. No duplicate rows in any of the 10 datasets.
+3. Only nulls found: yoy_growth_pct in monthly_sip_inflows (12 nulls). This is expected because the first 12 months have no prior-year data for YoY calculation.
+4. max_drawdown_pct is negative for all 40 schemes (min -33.5%). This is expected as drawdown represents loss.
+5. Date ranges differ across datasets: NAV history and benchmark indices cover 2022-01-03 to 2026-05-29, while investor transactions cover 2024-01-01 to 2025-05-30.
+6. Portfolio holdings is a single snapshot dated 2025-12-31 (322 rows), not a time series.
+7. No invalid dates found in any dataset.
+8. No missing values in fund_master and nav_history.
