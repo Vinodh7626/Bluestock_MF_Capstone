@@ -1,0 +1,37 @@
+Data Quality Summary - Day 1
+
+Total provided CSV files loaded: 10
+Fund master shape: (40, 15)
+NAV history shape: (46000, 3)
+
+AMFI codes in fund_master: 40
+AMFI codes in nav_history: 40
+Missing codes in nav_history: set()
+
+Anomalies noted:
+1. Scheme names returned by mfapi.in for some given codes do not match the scheme names mentioned in the task.
+2. Missing values checked for all datasets using isnull().sum().
+
+Missing values in fund_master:
+amfi_code             0
+fund_house            0
+scheme_name           0
+category              0
+sub_category          0
+plan                  0
+launch_date           0
+benchmark             0
+expense_ratio_pct     0
+exit_load_pct         0
+min_sip_amount        0
+min_lumpsum_amount    0
+fund_manager          0
+risk_category         0
+sebi_category_code    0
+dtype: int64
+
+Missing values in nav_history:
+amfi_code    0
+date         0
+nav          0
+dtype: int64
